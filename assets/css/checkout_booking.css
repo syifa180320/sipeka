@@ -1,0 +1,564 @@
+/* ==========================================================================
+   assets/css/checkout_booking.css
+   Desain Responsif & Calm Serenity Blue untuk Modal Checkout & Konfirmasi
+   ========================================================================== */
+
+/* Container Daftar Peralatan (Bebas Horizontal Scrollbar) */
+#daftarPeralatanCheckout {
+    margin-left: -6px;
+    margin-right: -6px;
+    overflow-x: hidden;
+}
+
+#daftarPeralatanCheckout > [class*="col-"] {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* Toolbar Pencarian & Info Jumlah Alat */
+.checkout-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.checkout-search-wrap {
+    position: relative;
+    flex: 1;
+}
+
+.checkout-search-wrap i {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+.checkout-search-input {
+    width: 100%;
+    height: 35px;
+    padding: 0 12px 0 32px;
+    font-size: 0.78rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #1e293b;
+    transition: all 0.18s ease;
+}
+
+.checkout-search-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2b6cb0;
+    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.checkout-legend-pill {
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #475569;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 5px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* Kartu Item Peralatan */
+.alat-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: all 0.18s ease;
+    position: relative;
+}
+
+.alat-item-card:hover:not(.is-habis) {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.06);
+}
+
+.alat-item-card.is-selected {
+    background: #f8fbff;
+    border-color: #2b6cb0;
+    box-shadow: 0 4px 14px rgba(43, 108, 176, 0.10);
+}
+
+.alat-item-card.is-habis {
+    background: #f8fafc;
+    opacity: 0.65;
+}
+
+.alat-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #edf2f7;
+    background: #f1f5f9;
+    flex-shrink: 0;
+}
+
+.alat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.alat-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alat-stok-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.alat-stok-tag.tersedia {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.alat-stok-tag.menipis {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.alat-stok-tag.habis {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+/* Tombol Pilih Alat & Habis */
+.btn-pilih-alat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 30px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #2b6cb0;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-pilih-alat:hover {
+    background: #2b6cb0;
+    color: #ffffff;
+    border-color: #2b6cb0;
+}
+
+.btn-habis-alat {
+    width: 100%;
+    height: 30px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: not-allowed;
+}
+
+/* Stepper Jumlah (- 1 +) Minimalis & Proporsional */
+.qty-stepper-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 30px;
+    background: #ffffff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.qty-btn.minus {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.qty-btn.minus:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.qty-btn.plus {
+    background: #2b6cb0;
+    color: #ffffff;
+}
+
+.qty-btn.plus:hover:not(:disabled) {
+    background: #1e3a5f;
+}
+
+.qty-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.qty-value-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    user-select: none;
+}
+
+/* Ringkasan Keranjang di Panel Kanan Modal */
+.cart-summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.77rem;
+}
+
+.cart-summary-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cart-qty-pill {
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 700;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.cart-remove-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    padding: 2px 5px;
+    cursor: pointer;
+    margin-left: 4px;
+    transition: color 0.15s ease;
+}
+
+.cart-remove-btn:hover {
+    color: #ef4444;
+}
+
+/* ==========================================================================
+   Styling Custom SweetAlert Konfirmasi Checkout (Responsif & Berwarna)
+   ========================================================================== */
+.swal-checkout-popup {
+    border-radius: 18px !important;
+    border-top: 5px solid #2b6cb0 !important;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18) !important;
+}
+
+.swal-checkout-popup .swal2-html-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+.swal-checkout-header {
+    text-align: center;
+    margin-bottom: 0.95rem;
+}
+
+.swal-header-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2b6cb0 100%);
+    color: #ffffff;
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 6px 16px rgba(43, 108, 176, 0.28);
+}
+
+.swal-header-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e3a5f;
+    margin-bottom: 0.25rem;
+}
+
+.swal-header-sub {
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.swal-event-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.72rem 0.88rem;
+    margin-bottom: 0.85rem;
+}
+
+.swal-event-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    margin-bottom: 0.4rem;
+    gap: 8px;
+}
+
+.swal-event-lbl {
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.swal-event-val {
+    color: #1e3a5f;
+    text-align: right;
+    word-break: break-word;
+    max-width: 62%;
+}
+
+.badge-jadwal {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+}
+
+.swal-list-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.swal-list-header {
+    background: #f8fafc;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.swal-total-pill {
+    background: #1e3a5f;
+    color: #ffffff;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+}
+
+.swal-list-body {
+    max-height: 170px;
+    overflow-y: auto;
+    padding: 0.2rem 0.85rem;
+}
+
+.swal-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.46rem 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.78rem;
+    gap: 8px;
+}
+
+.swal-item-row:last-child {
+    border-bottom: none;
+}
+
+.swal-item-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2b6cb0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.swal-item-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.swal-item-qty {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    font-weight: 700;
+    font-size: 0.71rem;
+    padding: 2px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.swal-actions-calm {
+    width: 100% !important;
+    margin-top: 1rem !important;
+    gap: 8px;
+    justify-content: center !important;
+}
+
+.swal-btn-confirm-calm {
+    background: linear-gradient(135deg, #2b6cb0 0%, #1e3a5f 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.swal-btn-confirm-calm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 58, 95, 0.32);
+}
+
+.swal-btn-cancel-calm {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.swal-btn-cancel-calm:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ==========================================================================
+   Breakpoint Responsif (Jendela Diperkecil / Split-Screen / Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .checkout-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .checkout-legend-pill {
+        text-align: center;
+    }
+
+    .alat-thumb {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 576px) {
+    .swal-checkout-popup {
+        padding: 1rem !important;
+        border-radius: 14px !important;
+    }
+
+    .swal-header-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .swal-header-title {
+        font-size: 0.98rem;
+    }
+
+    .swal-header-sub {
+        font-size: 0.72rem;
+    }
+
+    .swal-event-card {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .swal-event-row {
+        font-size: 0.73rem;
+    }
+
+    .swal-list-body {
+        max-height: 135px;
+    }
+
+    .swal-actions-calm {
+        flex-direction: column-reverse !important;
+    }
+
+    .swal-btn-confirm-calm,
+    .swal-btn-cancel-calm {
+        width: 100% !important;
+        text-align: center;
+    }
+}

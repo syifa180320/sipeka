@@ -1,0 +1,530 @@
+/* ==========================================================================
+   SIPEKA BTH — ADMIN SARPRAS STYLESHEET (SOLID COLORS & NON-REDUNDANT)
+   ========================================================================== */
+
+:root {
+  --sipeka-navy: #1e3a5f;
+  --sipeka-blue: #2b6cb0;
+  --sipeka-blue-soft: #dbeafe;
+  --sipeka-blue-text: #1d4ed8;
+  --sipeka-slate-dark: #334155;
+  --sipeka-slate-muted: #64748b;
+  --sipeka-border: #e2e8f0;
+  --sipeka-bg-subtle: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   1. TOPBAR, AVATAR & SIDEBAR BADGE KHUSUS ADMIN
+   -------------------------------------------------------------------------- */
+.org-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.topbar-title { font-size: 0.85rem; }
+.topbar-subtitle { font-size: 0.72rem; }
+.topbar-bell-icon { font-size: 1.05rem; }
+.topbar-bell-badge { font-size: 9px; }
+
+.topbar-profile-box {
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.topbar-profile-name {
+  font-size: 0.78rem;
+  line-height: 1.2;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-profile-role { font-size: 0.68rem; }
+
+.badge-sidebar-count {
+  border-radius: 999px;
+  font-size: 0.68rem;
+  padding: 3px 7px;
+}
+
+/* --------------------------------------------------------------------------
+   2. BANNER, HEADING & NOTIFIKASI ALERT
+   -------------------------------------------------------------------------- */
+.banner-title-calm,
+.page-heading-calm {
+  color: #1e3a5f;
+  font-size: 1.18rem;
+}
+
+.banner-sub-calm {
+  color: #334155;
+  font-size: 0.82rem;
+}
+
+.banner-pill-link {
+  background: #ffffff;
+  color: #1d4ed8 !important;
+  font-size: 0.76rem;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  text-decoration: none !important;
+  transition: background-color 0.16s ease;
+}
+
+.banner-pill-link:hover {
+  background: #eff6ff;
+}
+
+.card-title-calm {
+  color: #1e3a5f;
+  font-size: 0.9rem;
+}
+
+.alert-calm {
+  border-radius: 12px;
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. KARTU STATISTIK & TIPOGRAFI
+   -------------------------------------------------------------------------- */
+.stat-card-blue {
+  border-left: 4px solid #2b6cb0 !important;
+}
+
+.bg-blue-soft {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.stat-clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 58, 95, 0.1) !important;
+}
+
+.stat-clickable.stat-active {
+  box-shadow: 0 0 0 2.5px #2b6cb0 !important;
+}
+
+.stat-label-sm { font-size: 0.75rem; }
+.stat-number-lg { font-size: 1.5rem; color: #1e3a5f; }
+.stat-hint-xs { font-size: 0.73rem; }
+
+/* --------------------------------------------------------------------------
+   4. FILTER PILL MODERN (KELOLA PEMINJAMAN) — WARNA SOLID JELAS
+   -------------------------------------------------------------------------- */
+.filter-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  text-decoration: none !important;
+  transition: all 0.16s ease;
+}
+
+.filter-pill-item:hover {
+  background-color: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+
+.filter-pill-item.active {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2b6cb0 100%) !important;
+  border-color: #1e3a5f !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(43, 108, 176, 0.28);
+}
+
+.filter-pill-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.filter-pill-item.active .filter-pill-count {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   5. TABEL, CHIP ALAT, THUMBNAIL & PILL KUOTA
+   -------------------------------------------------------------------------- */
+.table-sub-xs { font-size: 0.72rem; }
+
+.table-date-cell {
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.table-footer-calm {
+  border-top: 1px solid #edf2f7;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.alat-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.alat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+.alat-chip strong {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.alat-thumb-admin {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.alat-desc-truncate {
+  max-width: 240px;
+}
+
+.stok-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.stok-master   { background-color: #e2e8f0; color: #1e293b; }
+.stok-terkunci { background-color: #fef3c7; color: #b45309; }
+.stok-tersedia { background-color: #d1fae5; color: #047857; }
+.stok-habis    { background-color: #fee2e2; color: #b91c1c; }
+
+/* --------------------------------------------------------------------------
+   6. TOMBOL AKSI UTAMA & SEKUNDER (SELALU TERLIHAT KONTRAS)
+   -------------------------------------------------------------------------- */
+.btn-calm-primary {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2b6cb0 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #1e3a5f !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  box-shadow: 0 3px 10px rgba(30, 58, 95, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-calm-primary:hover,
+.btn-calm-primary:focus {
+  color: #ffffff !important;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(43, 108, 176, 0.28);
+}
+
+.btn-calm-outline {
+  background-color: #ffffff !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #93c5fd !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  transition: all 0.16s ease;
+}
+
+.btn-calm-outline:hover {
+  background-color: #eff6ff !important;
+  border-color: #2b6cb0 !important;
+  color: #1e3a5f !important;
+}
+
+.btn-rounded-8 { border-radius: 8px !important; }
+.btn-rounded-9 { border-radius: 9px !important; }
+
+.btn-reset-pill {
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+
+.btn-detail-sm {
+  border-radius: 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.btn-pagin-sm,
+.nav-icon-xs {
+  font-size: 0.72rem;
+}
+
+.search-input-calm {
+  border-radius: 9px;
+  width: 240px;
+  border: 1px solid #cbd5e1;
+}
+
+.input-calm {
+  border-radius: 10px;
+}
+
+.modal-calm-content {
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+}
+
+.modal-calm-header {
+  background: linear-gradient(90deg, #1e3a5f 0%, #2b6cb0 100%);
+}
+
+/* --------------------------------------------------------------------------
+   7. BUKTI PEMERIKSAAN PENGEMBALIAN ALAT
+   -------------------------------------------------------------------------- */
+.box-verifikasi-kembali {
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.box-bukti-hasil {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+
+.bukti-kembali-thumb {
+  max-height: 150px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   8. KALENDER AGENDA SARPRAS (STATUS & LEGENDA ADMIN)
+   -------------------------------------------------------------------------- */
+.kalender-detail-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+}
+
+.kalender-legend-box {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.legend-kosong   { background-color: #f8fafc; border: 1px solid #cbd5e1; }
+.legend-menunggu { background-color: #f59e0b; }
+.legend-aktif    { background-color: #2b6cb0; }
+
+.calendar-grid .day.cal-admin-aktif {
+  background-color: #2b6cb0 !important;
+  border-color: #2b6cb0 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.calendar-grid .day.cal-admin-menunggu {
+  background-color: #fef3c7 !important;
+  color: #b45309 !important;
+  border: 1px solid #f59e0b !important;
+  font-weight: 700;
+}
+
+.calendar-grid .day.cal-admin-selected {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 1px;
+}
+
+
+
+
+
+/* =========================================================
+   KALENDER PEMAKAIAN SARPRAS — LEGA, LEMBUT & TIDAK KAKU
+   ========================================================= */
+.calendar-calm-wrap {
+    padding: 18px 20px 20px 20px;
+}
+.calendar-calm-wrap .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+}
+.calendar-calm-wrap .calendar-header h5 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+.calendar-calm-wrap .nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    cursor: pointer;
+}
+.calendar-calm-wrap .nav-btn:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+.calendar-calm-wrap .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+.calendar-calm-wrap .day-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    padding-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.calendar-calm-wrap .day {
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.calendar-calm-wrap .day.empty {
+    background: transparent;
+    cursor: default;
+}
+.calendar-calm-wrap .day:not(.empty):hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    transform: translateY(-1px);
+}
+.calendar-calm-wrap .day.cal-admin-menunggu {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+.calendar-calm-wrap .day.cal-admin-aktif {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+.calendar-calm-wrap .day.cal-admin-today {
+    box-shadow: 0 0 0 2px #0ea5e9;
+}
+.calendar-calm-wrap .day.cal-admin-selected {
+    background: #2563eb !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+.calendar-calm-wrap .kalender-detail-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px !important;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+.calendar-calm-wrap .kalender-legend-box {
+    font-size: 0.76rem;
+    color: #475569;
+}
+.calendar-calm-wrap .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Navigasi Panah Tabel Peminjaman */
+.btn-nav-table-calm {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    cursor: pointer;
+}
+.btn-nav-table-calm:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+.btn-nav-table-calm:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #f1f5f9;
+}

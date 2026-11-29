@@ -1,0 +1,554 @@
+/* assets/css/kalender.css - Palet Biru Tenang (Calm Serenity Blue) & Full Responsive */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --calm-blue-dark: #1e3a5f;
+    --calm-blue-deep: #162c46;
+    --calm-blue-mid: #2b6cb0;
+    --calm-blue-accent: #3182ce;
+    --bg-mist: #eef3f8;
+    --card-bg: #ffffff;
+    --border-soft: #dce5ef;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background-color: var(--bg-mist) !important;
+    color: var(--text-primary) !important;
+    font-size: 0.875rem;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   1. LAYOUT UTAMA (FLEXIBLE & ANTI TERPOTONG KE SAMPING)
+   ========================================================= */
+#wrapper {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden;
+}
+
+#content-wrapper {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    background-color: var(--bg-mist) !important;
+    overflow-x: hidden;
+    transition: all 0.25s ease;
+}
+
+#content,
+#container-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    background-color: var(--bg-mist) !important;
+}
+
+/* Mencegah kolom & kartu meluber keluar layar kecil */
+.row > [class*="col-"],
+.card,
+.card-body,
+.card-header,
+.card-footer {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* =========================================================
+   2. SIDEBAR BIRU TENANG (DESKTOP & MODE BUKA-TUTUP)
+   ========================================================= */
+.sidebar-light,
+#accordionSidebar {
+    background: linear-gradient(180deg, #1e3a5f 0%, #162c46 100%) !important;
+    border-right: none !important;
+    width: 14rem !important;
+    min-width: 14rem !important;
+    flex-shrink: 0 !important;
+    transition: all 0.25s ease;
+    overflow-x: hidden;
+}
+
+.sidebar-light .sidebar-brand {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    height: 4.5rem;
+    padding: 0 0.75rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+}
+
+.sidebar-light .sidebar-brand .sidebar-brand-icon {
+    background: #ffffff;
+    padding: 4px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.sidebar-light .sidebar-brand .sidebar-brand-icon img {
+    height: 28px !important;
+    width: auto;
+}
+
+.sidebar-light .sidebar-brand .sidebar-brand-text {
+    color: #f8fafc !important;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    font-size: 0.9rem !important;
+    margin-left: 0.55rem !important;
+    margin-right: 0 !important;
+    white-space: nowrap;
+}
+
+.sidebar-light .sidebar-brand .sidebar-brand-text span {
+    color: #93c5fd !important;
+}
+
+.sidebar-heading {
+    color: #94a3b8 !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1.15rem 0.35rem !important;
+}
+
+.sidebar-light .nav-item {
+    margin: 4px 10px !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+.sidebar-light .nav-item .nav-link {
+    color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 0.7rem 0.9rem !important;
+    font-weight: 500;
+    font-size: 0.83rem;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.sidebar-light .nav-item .nav-link i {
+    color: #94a3b8 !important;
+    margin-right: 0.65rem;
+    font-size: 0.9rem;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-light .nav-item .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+.sidebar-light .nav-item.active .nav-link {
+    background: linear-gradient(90deg, #2b6cb0 0%, #3182ce 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.32);
+}
+
+.sidebar-light .nav-item.active .nav-link i {
+    color: #ffffff !important;
+}
+
+.sidebar-light .sidebar-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 0.75rem 1rem !important;
+}
+
+/* Mode Mini-Sidebar saat Tombol Garis 3 Diklik di Desktop */
+body.sidebar-toggled #accordionSidebar,
+.sidebar.toggled {
+    width: 5.5rem !important;
+    min-width: 5.5rem !important;
+    max-width: 5.5rem !important;
+}
+
+.sidebar.toggled .sidebar-brand {
+    padding: 0 !important;
+    justify-content: center !important;
+}
+
+.sidebar.toggled .sidebar-brand .sidebar-brand-text,
+.sidebar.toggled .sidebar-heading,
+.sidebar.toggled .nav-item .nav-link span {
+    display: none !important;
+}
+
+.sidebar.toggled .nav-item,
+body.sidebar-toggled #accordionSidebar .nav-item {
+    margin: 6px auto !important;
+    width: 3.3rem !important;
+}
+
+.sidebar.toggled .nav-item .nav-link,
+body.sidebar-toggled #accordionSidebar .nav-item .nav-link {
+    width: 3.3rem !important;
+    height: 3rem !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 12px !important;
+}
+
+.sidebar.toggled .nav-item .nav-link i,
+body.sidebar-toggled #accordionSidebar .nav-item .nav-link i {
+    margin-right: 0 !important;
+    font-size: 1.1rem !important;
+    width: auto !important;
+}
+
+/* =========================================================
+   3. TOPBAR & BANNER SAMBUTAN
+   ========================================================= */
+.bg-navbar {
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    height: 4.5rem;
+    width: 100%;
+}
+
+.bg-navbar .nav-link i,
+#sidebarToggleTop i {
+    color: #334155 !important;
+}
+
+#sidebarToggleTop:hover {
+    background-color: #e2e8f0 !important;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 1.15rem 1.5rem;
+    width: 100%;
+}
+
+/* =========================================================
+   4. KARTU KONTEN & STATISTIK
+   ========================================================= */
+.card {
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04) !important;
+    background-color: var(--card-bg) !important;
+}
+
+.card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #edf2f7 !important;
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+    padding: 0.9rem 1.25rem !important;
+}
+
+.stat-card-amber {
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+    border-color: #fde68a !important;
+}
+
+.stat-card-teal {
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+    border-color: #bfdbfe !important;
+}
+
+.stat-card-rose {
+    background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%) !important;
+    border-color: #fecdd3 !important;
+}
+
+.stat-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.bg-amber-soft { background-color: #fef3c7; color: #b45309; }
+.bg-emerald-soft { background-color: #dbeafe; color: #1d4ed8; }
+.bg-rose-soft { background-color: #ffe4e6; color: #be123c; }
+
+/* =========================================================
+   5. KALENDER INTERAKTIF (FLEKSIBEL DI SEMUA UKURAN LAYAR)
+   ========================================================= */
+.calendar {
+    padding: 1rem;
+    width: 100%;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.9rem;
+}
+
+.calendar-header h5 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--calm-blue-dark);
+}
+
+.nav-btn {
+    background: #f1f5f9;
+    color: var(--calm-blue-dark);
+    border: 1px solid #dbe4ee;
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--calm-blue-mid);
+    border-color: var(--calm-blue-mid);
+    color: #ffffff;
+}
+
+.nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+    width: 100%;
+}
+
+.calendar-day-name {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+}
+
+.calendar-date {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+}
+
+.calendar-date:hover {
+    border-color: var(--calm-blue-accent);
+    background-color: #eff6ff;
+    color: var(--calm-blue-mid);
+    transform: translateY(-1px);
+}
+
+.calendar-date.sebagian {
+    background-color: #2b6cb0 !important;
+    color: #ffffff !important;
+    border-color: #2b6cb0;
+}
+
+.calendar-date.full {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    border-color: #e11d48;
+}
+
+.calendar-date.hari-ini {
+    box-shadow: 0 0 0 2px #3182ce;
+    font-weight: 800;
+}
+
+/* =========================================================
+   6. TABEL & BADGE STATUS
+   ========================================================= */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-modern thead th {
+    background-color: #f4f7fb !important;
+    color: #475569 !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-top: none !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    padding: 0.7rem 0.75rem !important;
+    white-space: nowrap;
+}
+
+.table-modern tbody td {
+    padding: 0.7rem 0.75rem !important;
+    vertical-align: middle !important;
+    font-size: 0.8rem !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    color: var(--text-primary);
+}
+
+.badge-pill-soft {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-menunggu { background-color: #fef3c7; color: #b45309; }
+.status-diterima { background-color: #dbeafe; color: #1e40af; }
+.status-ditolak { background-color: #ffe4e6; color: #be123c; }
+.status-dikembalikan { background-color: #e2e8f0; color: #475569; }
+
+/* Card Alat di Modal Checkout */
+.card-alat {
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    transition: all 0.2s;
+    background: #ffffff;
+}
+
+.card-alat:hover:not(.habis) {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.08);
+}
+
+.card-alat.habis {
+    background-color: #f1f5f9 !important;
+    opacity: 0.55;
+    filter: grayscale(100%);
+    cursor: not-allowed;
+}
+
+.modal-content {
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+/* =========================================================
+   7. RESPONSIVE LAYAR KECIL / TABLET & HP (< 768px)
+   ========================================================= */
+@media (max-width: 767.98px) {
+    /* Saat sidebar TERBUKA: tampilkan penuh beserta ikon & teks menu */
+    #accordionSidebar {
+        width: 12.5rem !important;
+        min-width: 12.5rem !important;
+        max-width: 12.5rem !important;
+    }
+
+    #accordionSidebar .sidebar-brand {
+        padding: 0 0.65rem !important;
+        justify-content: flex-start !important;
+    }
+
+    #accordionSidebar .sidebar-brand-text {
+        display: inline-block !important;
+        font-size: 0.84rem !important;
+    }
+
+    #accordionSidebar .sidebar-heading {
+        display: block !important;
+    }
+
+    #accordionSidebar .nav-item {
+        margin: 4px 8px !important;
+        width: auto !important;
+    }
+
+    #accordionSidebar .nav-item .nav-link {
+        width: 100% !important;
+        height: auto !important;
+        padding: 0.65rem 0.85rem !important;
+        justify-content: flex-start !important;
+        border-radius: 10px !important;
+    }
+
+    #accordionSidebar .nav-item .nav-link i {
+        margin-right: 0.6rem !important;
+        font-size: 0.9rem !important;
+    }
+
+    #accordionSidebar .nav-item .nav-link span {
+        display: inline-block !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Saat tombol garis 3 diklik (TERTUTUP): sembunyikan seluruh sidebar */
+    body.sidebar-toggled #accordionSidebar,
+    #accordionSidebar.toggled {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    #container-wrapper {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    .welcome-banner {
+        padding: 1rem !important;
+    }
+
+    .card-header,
+    .card-footer {
+        flex-wrap: wrap !important;
+        gap: 0.5rem;
+    }
+
+    .calendar {
+        padding: 0.75rem !important;
+    }
+
+    .calendar-grid {
+        gap: 3px !important;
+    }
+
+    .calendar-date {
+        font-size: 0.72rem !important;
+        border-radius: 6px !important;
+    }
+}
